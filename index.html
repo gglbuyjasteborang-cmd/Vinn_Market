@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Vinn Market - Jual Beli Akun Free Fire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Container utama */
+        .app-container {
+            width: 100%;
+            max-width: 1300px;
+            background: rgba(15, 25, 45, 0.65);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,215,0,0.15);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        /* Login Panel */
+        .login-panel {
+            background: #0f172ade;
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            margin: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 200, 50, 0.3);
+            box-shadow: 0 20px 35px -10px black;
+        }
+
+        .login-panel h2 {
+            font-size: 2.2rem;
+            color: #FFD966;
+            text-shadow: 0 0 8px #ff9900;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .login-panel p {
+            color: #bbb;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 380px;
+            margin: 0 auto 25px;
+        }
+
+        .input-group input {
+            background: #1e2a3e;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 60px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+            border: 1px solid #2d3e5a;
+        }
+
+        .input-group input:focus {
+            border-color: #FFB347;
+            box-shadow: 0 0 8px #ffaa33;
+        }
+
+        button {
+            background: linear-gradient(95deg, #ffb347, #ff7e05);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #111;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            background: linear-gradient(95deg, #ffc05c, #ff901f);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+        }
+
+        .error-msg {
+            color: #ff8a7a;
+            background: #2a1a1a;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+
+        /* Main Website (setelah login) */
+        .main-website {
+            display: none;
+            padding: 25px 30px 35px;
+        }
+
+        /* header */
+        .market-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            border-bottom: 2px dashed #ffb34760;
+            padding-bottom: 15px;
+        }
+
+        .logo-area h1 {
+            color: #FFE0A3;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .logo-area span {
+            color: #ffae42;
+            font-size: 0.9rem;
+        }
+
+        .user-badge {
+            background: #1f2a3e;
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #ffd966;
+            font-weight: bold;
+        }
+
+        .owner-zone {
+            background: #232e42;
+            border-radius: 32px;
+            padding: 20px 25px;
+            margin-bottom: 35px;
+            border-left: 6px solid #ffaa33;
+        }
+
+        .owner-zone h3 {
+            color: #ffcc77;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .upload-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+        }
+
+        .file-input-box {
+            flex: 2;
+            min-width: 200px;
+        }
+
+        .file-input-box label {
+            color: #ccc;
+            font-size: 0.85rem;
+        }
+
+        .file-input-box input {
+            width: 100%;
+            background: #0f172a;
+            border: 1px solid #ffae4260;
+            padding: 12px;
+            border-radius: 28px;
+            color: white;
+        }
+
+        .preview-img {
+            max-width: 90px;
+            max-height: 90px;
+            border-radius: 16px;
+            border: 2px solid gold;
+            background: #00000055;
+        }
+
+        /* Galeri akun */
+        .gallery-title {
+            font-size: 1.7rem;
+            margin: 25px 0 15px;
+            color: #ffd58c;
+        }
+
+        .akun-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .akun-card {
+            background: #101826dd;
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid #ffb34740;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+        }
+
+        .akun-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background: #111;
+            border-bottom: 3px solid #ffaa33;
+        }
+
+        .akun-info {
+            padding: 15px;
+        }
+
+        .akun-info h4 {
+            color: #FFDE9E;
+            font-size: 1.3rem;
+        }
+
+        .akun-info p {
+            color: #b9c7dd;
+            margin: 8px 0;
+        }
+
+        .price-tag {
+            font-weight: bold;
+            color: #ffbe5e;
+            font-size: 1.2rem;
+        }
+
+        .btn-buy {
+            background: #2c3e50;
+            color: #ffdd99;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            margin-top: 10px;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn-buy:hover {
+            background: #ff8c2e;
+            color: #111;
+        }
+
+        .owner-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+            justify-content: flex-end;
+        }
+
+        .small-btn {
+            background: #1e2a36;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            border-radius: 50px;
+            color: #ffbb66;
+        }
+
+        .small-btn.danger {
+            background: #631e1e;
+            color: #ffaeae;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid #ffae6e;
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            box-shadow: none;
+            margin-left: 15px;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #5b6e8c;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 680px) {
+            .upload-area {
+                flex-direction: column;
+            }
+            .market-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="appRoot">
+    <!-- PANEL LOGIN (awal) -->
+    <div id="loginSection" class="login-panel">
+        <h2>🔥 Vinn Market 🔥</h2>
+        <p>Login untuk mengakses toko akun Free Fire premium</p>
+        <div class="input-group">
+            <input type="text" id="loginUsername" placeholder="Username" autocomplete="off">
+            <input type="password" id="loginPassword" placeholder="Password">
+        </div>
+        <button id="doLoginBtn">🔐 Masuk Sekarang</button>
+        <div id="loginError" class="error-msg" style="display: none;">Username atau password salah!</div>
+        <div style="margin-top: 24px; font-size: 13px; color:#6a7c9e;">* Khusus owner: user = admin | pass = vinowner99<br>User biasa: user = user | pass = user123</div>
+    </div>
+
+    <!-- MAIN WEBSITE (setelah login) -->
+    <div id="mainWebsite" class="main-website">
+        <div class="market-header">
+            <div class="logo-area">
+                <h1>🎮 Vinn Market</h1>
+                <span>Jual beli akun Free Fire terpercaya</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="user-badge" id="userRoleBadge">User</div>
+                <button id="logoutButtonMain" class="logout-btn">🚪 Keluar</button>
+            </div>
+        </div>
+
+        <!-- ZONA OWNER: upload & ganti foto spek akun (hanya tampil jika role owner) -->
+        <div id="ownerZone" class="owner-zone" style="display: none;">
+            <h3>👑 Panel Owner - Kelola Spek Akun (Upload / Ganti Foto)</h3>
+            <div class="upload-area">
+                <div class="file-input-box">
+                    <label>📸 Pilih foto spek akun (jpg/png)</label>
+                    <input type="file" id="uploadSpekFoto" accept="image/jpeg,image/png">
+                </div>
+                <div>
+                    <label>Preview</label><br>
+                    <img id="previewUpload" class="preview-img" src="https://placehold.co/100x100?text=No+Img">
+                </div>
+                <button id="tambahAkunBtn">➕ Tambah Akun Baru</button>
+                <span style="font-size: 12px; color:#aaa; margin-left: 10px;">* Foto akan tersimpan & tampil di galeri</span>
+            </div>
+            <div style="margin-top: 12px; font-size:13px; color:#ffbc6e;">💡 Tips: Kamu bisa upload sesuka hati, ganti foto akun dengan tombol "Ganti Foto" pada setiap card.</div>
+        </div>
+
+        <!-- GALERI AKUN FREE FIRE -->
+        <div class="gallery-title">
+            ⚡ Daftar Akun Free Fire ⚡
+        </div>
+        <div id="akunGridContainer" class="akun-grid">
+            <!-- akun akan di render via js -->
+        </div>
+        <footer>Vinn Market © 2025 — Hanya akses owner yang bisa upload & ganti foto spek akun</footer>
+    </div>
+</div>
+
+<script>
+    // ----- SISTEM DATA STORAGE (LocalStorage) -----
+    // Data akun: array of { id, name, price, desc, imageUrl }
+    let akunList = [];
+
+    // Kredensial khusus (tidak perlu google/whatsapp)
+    const USERS = {
+        owner: { username: "admin", password: "vinowner99", role: "owner" },
+        biasa: { username: "user", password: "user123", role: "user" }
+    };
+
+    let currentUser = null;   // { username, role }
+
+    // Load data awal dari localStorage
+    function loadAkunData() {
+        const stored = localStorage.getItem("vinnmarket_akun");
+        if(stored) {
+            akunList = JSON.parse(stored);
+        } else {
+            // Data contoh awal (beberapa akun free fire)
+            akunList = [
+                { id: "ak1", name: "Elite Dragon M1887", price: "Rp 250.000", desc: "Akun level 70, skin M1887 Drag, 12 hero", imageUrl: "https://picsum.photos/id/104/300/200" },
+                { id: "ak2", name: "Crimson Flash Bundle", price: "Rp 185.000", desc: "Bundle langka + petualang FF", imageUrl: "https://picsum.photos/id/106/300/200" },
+                { id: "ak3", name: "Spectral Vector+Kar98", price: "Rp 390.000", desc: "Full item elite pass season 22", imageUrl: "https://picsum.photos/id/107/300/200" }
+            ];
+            saveAkunData();
+        }
+        renderGallery();
+    }
+
+    function saveAkunData() {
+        localStorage.setItem("vinnmarket_akun", JSON.stringify(akunList));
+    }
+
+    // Generate ID singkat
+    function generateId() {
+        return Date.now() + '-' + Math.random().toString(36).substring(2,6);
+    }
+
+    // Tambah akun baru (hanya owner)
+    function tambahAkunBaru(imageBase64OrUrl) {
+        if(!currentUser || currentUser.role !== 'owner') {
+            alert("Akses ditolak! Hanya owner yang bisa menambah akun.");
+            return false;
+        }
+        const namaAkun = prompt("Masukkan nama akun / spek:", "Akun FF Elite");
+        if(!namaAkun) return false;
+        const harga = prompt("Harga (contoh: Rp 150.000):", "Rp 200.000");
+        if(!harga) return false;
+        const deskripsi = prompt("Deskripsi singkat:", "Skin langka & diamond");
+        if(!deskripsi) return false;
+
+        let finalImage = imageBase64OrUrl;
+        if(!finalImage || finalImage === "") {
+            finalImage = "https://picsum.photos/id/20/300/200";
+        }
+
+        const newAkun = {
+            id: generateId(),
+            name: namaAkun,
+            price: harga,
+            desc: deskripsi,
+            imageUrl: finalImage
+        };
+        akunList.push(newAkun);
+        saveAkunData();
+        renderGallery();
+        return true;
+    }
+
+    // Ganti foto pada akun tertentu (hanya owner)
+    function gantiFotoAkun(akunId, newImageUrl) {
+        if(!currentUser || currentUser.role !== 'owner') {
+            alert("Tidak punya akses! Hanya owner yang bisa mengganti foto.");
+            return false;
+        }
+        const index = akunList.findIndex(a => a.id == akunId);
+        if(index !== -1) {
+            akunList[index].imageUrl = newImageUrl;
+            saveAkunData();
+            renderGallery();
+            return true;
+        }
+        return false;
+    }
+
+    function hapusAkun(akunId) {
+        if(!currentUser || currentUser.role !== 'owner') {
+            alert("Hanya owner yang bisa menghapus akun!");
+            return;
+        }
+        if(confirm("Hapus akun ini dari daftar?")) {
+            akunList = akunList.filter(a => a.id != akunId);
+            saveAkunData();
+            renderGallery();
+        }
+    }
+
+    // Fungsi untuk konversi file gambar ke base64 (agar tersimpan permanen)
+    function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = error => reject(error);
+            reader.readAsDataURL(file);
+        });
+    }
+
+    // Render seluruh galeri akun
+    function renderGallery() {
+        const container = document.getElementById("akunGridContainer");
+        if(!container) return;
+        if(akunList.length === 0) {
+            container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:#aaa;">Belum ada akun. Owner bisa upload foto spek akun melalui panel owner.</div>`;
+            return;
+        }
+        let html = "";
+        for(let akun of akunList) {
+            const isOwner = currentUser && currentUser.role === "owner";
+            html += `
+                <div class="akun-card" data-id="${akun.id}">
+                    <img src="${akun.imageUrl}" alt="spek akun" onerror="this.src='https://placehold.co/300x200?text=Gambar+Error'">
+                    <div class="akun-info">
+                        <h4>🔫 ${escapeHtml(akun.name)}</h4>
+                        <p>📝 ${escapeHtml(akun.desc)}</p>
+                        <div class="price-tag">💰 ${escapeHtml(akun.price)}</div>
+                        <button class="btn-buy" data-id="${akun.id}">Beli / Tanya</button>
+                        ${isOwner ? `
+                        <div class="owner-actions">
+                            <button class="small-btn change-photo-btn" data-id="${akun.id}">🖼️ Ganti Foto</button>
+                            <button class="small-btn danger delete-akun-btn" data-id="${akun.id}">🗑️ Hapus</button>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+
+        // Event untuk tombol beli (simulasi)
+        document.querySelectorAll('.btn-buy').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = btn.getAttribute('data-id');
+                const akun = akunList.find(a => a.id == id);
+                if(akun) {
+                    alert(`Minat dengan akun "${akun.name}"?\nHarga: ${akun.price}\nHubungi owner via kontak yang tersedia. (Demo Vinn Market)`);
+                }
+            });
+        });
+
+        // Jika owner, pasang event ganti foto & hapus
+        if(isOwner) {
+            document.querySelectorAll('.change-photo-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const akunId = btn.getAttribute('data-id');
+                    // buat input file tersembunyi
+                    const fileInput = document.createElement('input');
+                    fileInput.type = 'file';
+                    fileInput.accept = 'image/jpeg,image/png';
+                    fileInput.onchange = async (event) => {
+                        const file = event.target.files[0];
+                        if(file) {
+                            const base64 = await fileToBase64(file);
+                            if(base64) {
+                                gantiFotoAkun(akunId, base64);
+                            } else {
+                                alert("Gagal membaca gambar");
+                            }
+                        }
+                    };
+                    fileInput.click();
+                });
+            });
+
+            document.querySelectorAll('.delete-akun-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const akunId = btn.getAttribute('data-id');
+                    hapusAkun(akunId);
+                });
+            });
+        }
+    }
+
+    function escapeHtml(str) {
+        if(!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // SESSION LOGIN
+    function login(username, password) {
+        if(username === USERS.owner.username && password === USERS.owner.password) {
+            currentUser = { username: USERS.owner.username, role: USERS.owner.role };
+            return true;
+        } else if(username === USERS.biasa.username && password === USERS.biasa.password) {
+            currentUser = { username: USERS.biasa.username, role: USERS.biasa.role };
+            return true;
+        }
+        return false;
+    }
+
+    function updateUIByRole() {
+        const ownerZoneDiv = document.getElementById("ownerZone");
+        const userRoleSpan = document.getElementById("userRoleBadge");
+        if(currentUser) {
+            if(currentUser.role === "owner") {
+                ownerZoneDiv.style.display = "block";
+                userRoleSpan.innerHTML = "👑 Owner Vinn Market 👑";
+            } else {
+                ownerZoneDiv.style.display = "none";
+                userRoleSpan.innerHTML = "🛒 Customer / User";
+            }
+        } else {
+            ownerZoneDiv.style.display = "none";
+        }
+    }
+
+    // setelah login sukses tampilkan main website
+    function showMainApp() {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("mainWebsite").style.display = "block";
+        updateUIByRole();
+        loadAkunData();  // render ulang + data
+    }
+
+    function logout() {
+        currentUser = null;
+        document.getElementById("loginSection").style.display = "block";
+        document.getElementById("mainWebsite").style.display = "none";
+        document.getElementById("loginUsername").value = "";
+        document.getElementById("loginPassword").value = "";
+        document.getElementById("loginError").style.display = "none";
+        // reset preview upload
+        const preview = document.getElementById("previewUpload");
+        if(preview) preview.src = "https://placehold.co/100x100?text=No+Img";
+    }
+
+    // event listener owner upload (tambah akun dengan foto custom)
+    async function setupOwnerUpload() {
+        const fileInput = document.getElementById("uploadSpekFoto");
+        const previewImg = document.getElementById("previewUpload");
+        const tambahBtn = document.getElementById("tambahAkunBtn");
+
+        if(fileInput) {
+            fileInput.addEventListener("change", (e) => {
+                const file = e.target.files[0];
+                if(file) {
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        previewImg.src = ev.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    previewImg.src = "https://placehold.co/100x100?text=No+Img";
+                }
+            });
+        }
+
+        if(tambahBtn) {
+            tambahBtn.addEventListener("click", async () => {
+                if(!currentUser || currentUser.role !== 'owner') {
+                    alert("Hanya owner yang dapat menambah akun!");
+                    return;
+                }
+                const file = fileInput.files[0];
+                let imageBase64 = "";
+                if(file) {
+                    imageBase64 = await fileToBase64(file);
+                } else {
+                    if(confirm("Tidak ada foto dipilih, ingin menggunakan gambar default?")) {
+                        imageBase64 = "https://picsum.photos/id/26/300/200";
+                    } else {
+                        return;
+                    }
+                }
+                tambahAkunBaru(imageBase64);
+                // reset input
+                fileInput.value = "";
+                previewImg.src = "https://placehold.co/100x100?text=No+Img";
+            });
+        }
+    }
+
+    // Inisialisasi event login & logout
+    function initAuth() {
+        const loginBtn = document.getElementById("doLoginBtn");
+        const logoutBtn = document.getElementById("logoutButtonMain");
+        const loginUserField = document.getElementById("loginUsername");
+        const loginPassField = document.getElementById("loginPassword");
+        const errorDiv = document.getElementById("loginError");
+
+        loginBtn.addEventListener("click", () => {
+            const user = loginUserField.value.trim();
+            const pass = loginPassField.value.trim();
+            if(login(user, pass)) {
+                errorDiv.style.display = "none";
+                showMainApp();
+            } else {
+                errorDiv.style.display = "block";
+            }
+        });
+
+        if(logoutBtn) {
+            logoutBtn.addEventListener("click", () => {
+                logout();
+            });
+        }
+
+        // optional tekan enter
+        const handleEnter = (e) => {
+            if(e.key === "Enter") loginBtn.click();
+        };
+        loginUserField.addEventListener("keypress", handleEnter);
+        loginPassField.addEventListener("keypress", handleEnter);
+    }
+
+    // jalankan
+    function start() {
+        initAuth();
+        setupOwnerUpload();
+        // default awal tampilkan login
+        document.getElementById("loginSection").style.display = "block";
+        document.getElementById("mainWebsite").style.display = "none";
+        // load data untuk siap
+        loadAkunData(); 
+    }
+    start();
+</script>
+</body>
+</html>
